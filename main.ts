@@ -1,5 +1,5 @@
 // Slow-momentum rotator for the solana-bars-1h replay (72 hourly bars, long only).
-// Sprint II edition: 16-bar lookback, rebalance every 8 bars.
+// Sprint II edition: 16-bar lookback, rebalance every 8 bars (patient).
 //
 // Hourly Solana alts trend on roughly a day scale and churn is expensive
 // (10 bps fee + 5 bps slippage each side), so this bot waits for 16 bars of
