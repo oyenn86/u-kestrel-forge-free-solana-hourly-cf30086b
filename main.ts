@@ -22,6 +22,9 @@ const TARGET_BPS = 2400n; // per-symbol target weight, under the 2500 cap
 const MAX_SLIPPAGE_BPS = 500;
 const MIN_ORDERS = 10; // safeguard target, above the 8-trade guardrail
 
+// Config sanity: total target weight must stay under 100% of equity.
+if (BigInt(HOLD) * TARGET_BPS >= 10000n) throw new Error('target weights exceed equity');
+
 const closes = new Map<string, (bigint | null)[]>();
 let nextRebalance = LOOKBACK;
 let pendingBuys: string[] | null = null;
