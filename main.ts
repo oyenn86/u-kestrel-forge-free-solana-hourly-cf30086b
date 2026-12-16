@@ -1,16 +1,16 @@
 // Slow-momentum rotator for the solana-bars-1h replay (72 hourly bars, long only).
 // Sprint II edition: 16-bar lookback, rebalance every 8 bars.
 //
-// Idea, from the dev window: hourly Solana alts trend on a ~day scale and churn
-// is expensive (10 bps fee + 5 bps slippage each side), so this bot waits for
-// 16 bars of history, then every 8 bars holds only the three strongest
-// symbols whose trailing 16-bar return is positive, 24% of equity each
-// (just under the 25% weight cap). When nothing trends up it sits in cash,
-// which is how it can finish ahead of the equal-weight buy-and-hold baseline
-// in a falling window; concentration in the leaders is how it can stay ahead
-// in a rising one. Sells go out on the rebalance bar and the buys they fund
-// follow one bar later, once the proceeds are cash. A late safeguard makes
-// small round trips if the guardrail minimum of 8 trades is somehow at risk.
+// Hourly Solana alts trend on roughly a day scale and churn is expensive
+// (10 bps fee + 5 bps slippage each side), so this bot waits for 16 bars of
+// history, then every 8 bars holds only the three strongest symbols whose
+// trailing 16-bar return is positive, 24% of equity each (just under the
+// 25% weight cap). When nothing trends up it sits in cash, which is how it
+// can finish ahead of the equal-weight buy-and-hold baseline in a falling
+// window; concentration in the leaders is how it can stay ahead in a rising
+// one. Sells go out on the rebalance bar and the buys they fund follow one
+// bar later, once the proceeds are cash. A late safeguard makes small round
+// trips if the guardrail minimum of 8 trades is somehow at risk.
 // Deterministic: no clock, no randomness, no network.
 
 import { runBars, type BarsState, type OrderInput } from './vendor/makefun-bars.ts';
